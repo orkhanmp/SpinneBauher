@@ -1,0 +1,143 @@
+﻿@model IEnumerable<Entities.DTOs.ContentDTO.ContactSubmissionDTOs.ContactSubmissionDto>
+
+@{
+    ViewData["Title"] = "Contact Messages";
+    var unreadCount = Model?.Count(x => !x.IsRead) ?? 0;
+}
+
+<div class="row mb-3">
+    <div class="col-12">
+        <div class="btn-group" role="group">
+            <a asp-action="Index" class="btn btn-primary">
+                <i class="fas fa-inbox"></i> All Messages
+                @if (Model != null && Model.Any())
+                {
+                    <span class="badge badge-light ml-1">@Model.Count()</span>
+                }
+            </a>
+            <a asp-action="Unread" class="btn btn-outline-primary">
+                <i class="fas fa-envelope"></i> Unread
+                @if (unreadCount > 0)
+                {
+                    <span class="badge badge-warning ml-1">@unreadCount</span>
+                }
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card shadow mb-4">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">All Contact Messages</h6>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-bordered dataTable" width="100%" cellspacing="0">
+                        <thead>
+                            <tr>
+                                <th width="3%"></th>
+                                <th width="15%">Name</th>
+                                <th width="15%">Email</th>
+                                <th width="20%">Subject</th>
+                                <th width="30%">Message</th>
+                                <th width="10%">Date</th>
+                                <th width="7%" class="text-center">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model != null && Model.Any())
+                            {
+                                @foreach (var item in Model.OrderByDescending(x => x.SubmittedDate))
+                                {
+                                    <tr class="@(!item.IsRead ? "font-weight-bold" : "")">
+                                        <td class="text-center">
+                                            @if (!item.IsRead)
+                                            {
+                                                <i class="fas fa-circle text-primary" title="Unread" style="font-size: 8px;"></i>
+                                            }
+                                            else if (item.IsReplied)
+                                            {
+                                                <i class="fas fa-reply text-success" title="Replied"></i>
+                                            }
+                                            else
+                                            {
+                                                <i class="fas fa-check text-muted" title="Read"></i>
+                                            }
+                                        </td>
+                                        <td>
+                                            <strong>@item.FullName</strong>
+                                        </td>
+                                        <td>
+                                            <a href="mailto:@item.Email" class="text-primary">
+                                                <i class="fas fa-envelope"></i> @item.Email
+                                            </a>
+                                        </td>
+                                        <td>@item.Subject</td>
+                                        <td>
+                                            <small class="text-muted">
+                                                @(item.Message.Length > 80 ? item.Message.Substring(0, 80) + "..." : item.Message)
+                                            </small>
+                                        </td>
+                                        <td>
+                                            <small>@item.SubmittedDate.ToString("dd/MM/yyyy HH:mm")</small>
+                                        </td>
+                                        <td class="text-center">
+                                            <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info" title="View Details">
+                                                <i class="fas fa-eye"></i>
+                                            </a>
+                                            <button type="button" class="btn btn-sm btn-danger" onclick="confirmDelete(@item.Id, '@item.FullName')" title="Delete">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="7" class="text-center">No messages found.</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal fade" id="deleteModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Confirm Delete</h5>
+                <button class="close" type="button" data-dismiss="modal">
+                    <span aria-hidden="true">×</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                Are you sure you want to delete the message from <strong id="senderName"></strong>?
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" type="button" data-dismiss="modal">Cancel</button>
+                <form id="deleteForm" method="post" style="display:inline;">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-danger">Delete</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function confirmDelete(id, name) {
+            $('#senderName').text(name);
+            $('#deleteForm').attr('action', '@Url.Action("Delete")/' + id);
+            $('#deleteModal').modal('show');
+        }
+    </script>
+}

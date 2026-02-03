@@ -1,0 +1,154 @@
+﻿@model Entities.DTOs.ContentDTO.ServiceCategoryDTOs.UpdateServiceCategoryDto
+
+@{
+    ViewData["Title"] = "Edit Service Category";
+}
+
+<div class="row">
+    <div class="col-lg-8 offset-lg-2">
+        <div class="card shadow mb-4">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">Edit Service Category</h6>
+            </div>
+            <div class="card-body">
+                <form asp-action="Edit" method="post">
+                    <input asp-for="Id" type="hidden" />
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <div class="form-group">
+                        <label asp-for="Name" class="font-weight-bold">Category Name *</label>
+                        <input asp-for="Name" class="form-control" placeholder="e.g., Construction, Renovation, Design" />
+                        <span asp-validation-for="Name" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="Description" class="font-weight-bold">Description</label>
+                        <textarea asp-for="Description" class="form-control" rows="3" placeholder="Brief description of this category"></textarea>
+                        <span asp-validation-for="Description" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="IconClass" class="font-weight-bold">Icon Class</label>
+                        <div class="input-group">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text" id="iconPreview">
+                                    @if (!string.IsNullOrEmpty(Model.IconClass))
+                                    {
+                                        <i class="@Model.IconClass"></i>
+                                    }
+                                    else
+                                    {
+                                        <i class="fas fa-question-circle"></i>
+                                    }
+                                </span>
+                            </div>
+                            <input asp-for="IconClass" class="form-control" id="iconInput" placeholder="e.g., fas fa-hammer, fas fa-paint-brush" />
+                        </div>
+                        <span asp-validation-for="IconClass" class="text-danger"></span>
+                        <small class="form-text text-muted">
+                            FontAwesome icon class. Browse icons at
+                            <a href="https://fontawesome.com/icons" target="_blank">fontawesome.com/icons</a>
+                        </small>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label asp-for="DisplayOrder" class="font-weight-bold">Display Order</label>
+                                <input asp-for="DisplayOrder" type="number" class="form-control" />
+                                <span asp-validation-for="DisplayOrder" class="text-danger"></span>
+                                <small class="form-text text-muted">Lower numbers appear first</small>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="font-weight-bold d-block">Status</label>
+                                <div class="custom-control custom-checkbox mt-2">
+                                    <input asp-for="IsActive" type="checkbox" class="custom-control-input" id="isActive" />
+                                    <label class="custom-control-label" for="isActive">
+                                        <i class="fas fa-check-circle text-success"></i> Active
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr />
+
+                    <div class="form-group mb-0">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Update Category
+                        </button>
+                        <a asp-action="Index" class="btn btn-secondary">
+                            <i class="fas fa-times"></i> Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Icon Examples -->
+        <div class="card shadow mb-4">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">
+                    <i class="fas fa-icons"></i> Popular Icon Examples
+                </h6>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-md-3 mb-3">
+                        <i class="fas fa-hammer fa-3x text-primary mb-2"></i>
+                        <p class="small mb-0"><code>fas fa-hammer</code></p>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <i class="fas fa-paint-brush fa-3x text-primary mb-2"></i>
+                        <p class="small mb-0"><code>fas fa-paint-brush</code></p>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <i class="fas fa-tools fa-3x text-primary mb-2"></i>
+                        <p class="small mb-0"><code>fas fa-tools</code></p>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <i class="fas fa-hard-hat fa-3x text-primary mb-2"></i>
+                        <p class="small mb-0"><code>fas fa-hard-hat</code></p>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <i class="fas fa-drafting-compass fa-3x text-primary mb-2"></i>
+                        <p class="small mb-0"><code>fas fa-drafting-compass</code></p>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <i class="fas fa-wrench fa-3x text-primary mb-2"></i>
+                        <p class="small mb-0"><code>fas fa-wrench</code></p>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <i class="fas fa-home fa-3x text-primary mb-2"></i>
+                        <p class="small mb-0"><code>fas fa-home</code></p>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <i class="fas fa-building fa-3x text-primary mb-2"></i>
+                        <p class="small mb-0"><code>fas fa-building</code></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        $(document).ready(function() {
+            $('#iconInput').on('input', function() {
+                var iconClass = $(this).val();
+                if (iconClass) {
+                    $('#iconPreview').html('<i class="' + iconClass + '"></i>');
+                } else {
+                    $('#iconPreview').html('<i class="fas fa-question-circle"></i>');
+                }
+            });
+        });
+    </script>
+}

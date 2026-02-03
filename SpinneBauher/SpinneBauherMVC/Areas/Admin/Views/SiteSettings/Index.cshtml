@@ -1,0 +1,195 @@
+﻿@model Entities.DTOs.ContentDTO.SiteSettingsDTOs.SiteSettingsDto
+
+@{
+    ViewData["Title"] = "Site Settings";
+}
+
+<div class="row">
+    <div class="col-12">
+        <div class="card shadow mb-4">
+            <div class="card-header py-3 d-flex justify-content-between align-items-center">
+                <h6 class="m-0 font-weight-bold text-primary">Site Settings</h6>
+                <a asp-action="Edit" class="btn btn-primary btn-sm">
+                    <i class="fas fa-edit"></i> Edit Settings
+                </a>
+            </div>
+            <div class="card-body">
+                @if (Model != null)
+                {
+                    <div class="row">
+                        <!-- Company Info -->
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-header bg-primary text-white">
+                                    <h6 class="m-0"><i class="fas fa-building"></i> Company Information</h6>
+                                </div>
+                                <div class="card-body">
+                                    <div class="mb-3">
+                                        <strong>Company Name:</strong>
+                                        <p class="text-muted">@Model.CompanyName</p>
+                                    </div>
+                                    <div class="mb-3">
+                                        <strong>Logo:</strong>
+                                        @if (!string.IsNullOrEmpty(Model.LogoUrl))
+                                        {
+                                            <div class="mt-2">
+                                                <img src="@Model.LogoUrl" alt="Logo" class="img-thumbnail" style="max-height: 60px;" />
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            <p class="text-muted">No logo set</p>
+                                        }
+                                    </div>
+                                    <div class="mb-3">
+                                        <strong>Favicon:</strong>
+                                        @if (!string.IsNullOrEmpty(Model.FaviconUrl))
+                                        {
+                                            <div class="mt-2">
+                                                <img src="@Model.FaviconUrl" alt="Favicon" style="max-height: 32px;" />
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            <p class="text-muted">No favicon set</p>
+                                        }
+                                    </div>
+                                    <div>
+                                        <strong>Opening Hours:</strong>
+                                        <p class="text-muted">@Model.OpeningHours</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Contact Info -->
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-header bg-success text-white">
+                                    <h6 class="m-0"><i class="fas fa-phone"></i> Contact Information</h6>
+                                </div>
+                                <div class="card-body">
+                                    <div class="mb-3">
+                                        <strong>Phone:</strong>
+                                        <p class="text-muted"><i class="fas fa-phone"></i> @Model.Phone</p>
+                                    </div>
+                                    <div class="mb-3">
+                                        <strong>Email:</strong>
+                                        <p class="text-muted"><i class="fas fa-envelope"></i> @Model.Email</p>
+                                    </div>
+                                    <div>
+                                        <strong>Address:</strong>
+                                        <p class="text-muted"><i class="fas fa-map-marker-alt"></i> @Model.Address</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Social Media -->
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-header bg-info text-white">
+                                    <h6 class="m-0"><i class="fas fa-share-alt"></i> Social Media</h6>
+                                </div>
+                                <div class="card-body">
+                                    @if (!string.IsNullOrEmpty(Model.FacebookUrl))
+                                    {
+                                        <p><i class="fab fa-facebook text-primary"></i> <a href="@Model.FacebookUrl" target="_blank">Facebook</a></p>
+                                    }
+                                    @if (!string.IsNullOrEmpty(Model.TwitterUrl))
+                                    {
+                                        <p><i class="fab fa-twitter text-info"></i> <a href="@Model.TwitterUrl" target="_blank">Twitter</a></p>
+                                    }
+                                    @if (!string.IsNullOrEmpty(Model.LinkedInUrl))
+                                    {
+                                        <p><i class="fab fa-linkedin text-primary"></i> <a href="@Model.LinkedInUrl" target="_blank">LinkedIn</a></p>
+                                    }
+                                    @if (!string.IsNullOrEmpty(Model.InstagramUrl))
+                                    {
+                                        <p><i class="fab fa-instagram text-danger"></i> <a href="@Model.InstagramUrl" target="_blank">Instagram</a></p>
+                                    }
+                                    @if (!string.IsNullOrEmpty(Model.YouTubeUrl))
+                                    {
+                                        <p><i class="fab fa-youtube text-danger"></i> <a href="@Model.YouTubeUrl" target="_blank">YouTube</a></p>
+                                    }
+                                    @if (string.IsNullOrEmpty(Model.FacebookUrl) && string.IsNullOrEmpty(Model.TwitterUrl) &&
+                                                                    string.IsNullOrEmpty(Model.LinkedInUrl) && string.IsNullOrEmpty(Model.InstagramUrl) &&
+                                                                    string.IsNullOrEmpty(Model.YouTubeUrl))
+                                    {
+                                        <p class="text-muted">No social media links configured</p>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Location -->
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-header bg-warning text-white">
+                                    <h6 class="m-0"><i class="fas fa-map"></i> Location</h6>
+                                </div>
+                                <div class="card-body">
+                                    @if (!string.IsNullOrEmpty(Model.Latitude) && !string.IsNullOrEmpty(Model.Longitude))
+                                    {
+                                        <div class="mb-3">
+                                            <strong>Coordinates:</strong>
+                                            <p class="text-muted">Lat: @Model.Latitude, Lng: @Model.Longitude</p>
+                                        </div>
+                                    }
+                                    @if (!string.IsNullOrEmpty(Model.GoogleMapEmbedUrl))
+                                    {
+                                        <div>
+                                            <strong>Google Maps:</strong>
+                                            <p class="text-success"><i class="fas fa-check-circle"></i> Configured</p>
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <p class="text-muted">No map configured</p>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SEO Settings -->
+                        <div class="col-md-12 mb-4">
+                            <div class="card">
+                                <div class="card-header bg-secondary text-white">
+                                    <h6 class="m-0"><i class="fas fa-search"></i> SEO Settings</h6>
+                                </div>
+                                <div class="card-body">
+                                    <div class="mb-3">
+                                        <strong>Meta Title:</strong>
+                                        <p class="text-muted">@Model.MetaTitle</p>
+                                    </div>
+                                    <div class="mb-3">
+                                        <strong>Meta Description:</strong>
+                                        <p class="text-muted">@Model.MetaDescription</p>
+                                    </div>
+                                    <div>
+                                        <strong>Meta Keywords:</strong>
+                                        <p class="text-muted">@Model.MetaKeywords</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-muted small mt-3">
+                        <i class="fas fa-clock"></i> Last updated: @Model.UpdatedDate.ToString("dd/MM/yyyy HH:mm")
+                    </div>
+                }
+                else
+                {
+                    <div class="text-center py-5">
+                        <i class="fas fa-cog fa-3x text-muted mb-3"></i>
+                        <p class="text-muted">Site settings not configured yet.</p>
+                        <a asp-action="Edit" class="btn btn-primary">
+                            <i class="fas fa-edit"></i> Configure Now
+                        </a>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

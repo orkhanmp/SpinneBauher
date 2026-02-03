@@ -1,0 +1,220 @@
+﻿@model Entities.DTOs.ContentDTO.ProjectDTOs.UpdateProjectDto
+
+@{
+    ViewData["Title"] = "Edit Project";
+}
+
+<div class="row">
+    <div class="col-12">
+        <div class="card shadow mb-4">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">Edit Project</h6>
+            </div>
+            <div class="card-body">
+                <form asp-action="Edit" method="post" enctype="multipart/form-data">
+                    <input asp-for="Id" type="hidden" />
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <div class="row">
+                        <div class="col-md-8">
+                            <div class="form-group">
+                                <label asp-for="Title" class="font-weight-bold">Title *</label>
+                                <input asp-for="Title" class="form-control" placeholder="Enter project title" />
+                                <span asp-validation-for="Title" class="text-danger"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label asp-for="ShortDescription" class="font-weight-bold">Short Description *</label>
+                                <textarea asp-for="ShortDescription" class="form-control" rows="2" placeholder="Brief description for cards and listings"></textarea>
+                                <span asp-validation-for="ShortDescription" class="text-danger"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label asp-for="DetailedDescription" class="font-weight-bold">Detailed Description</label>
+                                <textarea asp-for="DetailedDescription" class="form-control" rows="6" placeholder="Full project description"></textarea>
+                                <span asp-validation-for="DetailedDescription" class="text-danger"></span>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label asp-for="Location" class="font-weight-bold">Location</label>
+                                        <input asp-for="Location" class="form-control" placeholder="Project location" />
+                                        <span asp-validation-for="Location" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label asp-for="ClientName" class="font-weight-bold">Client Name</label>
+                                        <input asp-for="ClientName" class="form-control" placeholder="Client name" />
+                                        <span asp-validation-for="ClientName" class="text-danger"></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label asp-for="Budget" class="font-weight-bold">Budget</label>
+                                        <input asp-for="Budget" type="number" step="0.01" class="form-control" placeholder="0.00" />
+                                        <span asp-validation-for="Budget" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label asp-for="StartDate" class="font-weight-bold">Start Date</label>
+                                        <input asp-for="StartDate" type="date" class="form-control" />
+                                        <span asp-validation-for="StartDate" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label asp-for="EndDate" class="font-weight-bold">End Date</label>
+                                        <input asp-for="EndDate" type="date" class="form-control" />
+                                        <span asp-validation-for="EndDate" class="text-danger"></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Main Image: URL veya File Upload -->
+                            <div class="form-group">
+                                <label class="font-weight-bold">Main Image</label>
+
+                                <ul class="nav nav-tabs mb-2">
+                                    <li class="nav-item">
+                                        <a class="nav-link active" id="editUrlTab" data-toggle="tab" href="#editUrlPanel" role="tab">
+                                            <i class="fas fa-link"></i> URL
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link" id="editFileTab" data-toggle="tab" href="#editFilePanel" role="tab">
+                                            <i class="fas fa-upload"></i> Upload
+                                        </a>
+                                    </li>
+                                </ul>
+
+                                <div class="tab-content">
+                                    <div class="tab-pane fade show active" id="editUrlPanel" role="tabpanel">
+                                        <input asp-for="MainImageUrl" class="form-control" placeholder="https://example.com/image.jpg" id="editMainImageUrl" />
+                                        <small class="form-text text-muted">Enter the full URL of the main project image</small>
+                                        @if (!string.IsNullOrEmpty(Model.MainImageUrl))
+                                        {
+                                            <div class="mt-2">
+                                                <img src="@Model.MainImageUrl" alt="Current Image" class="img-thumbnail" style="max-width: 200px;" />
+                                                <small class="d-block text-muted mt-1">Current image</small>
+                                            </div>
+                                        }
+                                    </div>
+                                    <div class="tab-pane fade" id="editFilePanel" role="tabpanel">
+                                        <div class="custom-file">
+                                            <input asp-for="ImageFile" type="file" class="custom-file-input" id="editMainImageFile" accept="image/*" />
+                                            <label class="custom-file-label" for="editMainImageFile">Choose file</label>
+                                        </div>
+                                        <small class="form-text text-muted">Upload a new image to replace the current one</small>
+                                        <div class="mt-2 d-none" id="editPreviewBox">
+                                            <img src="" alt="Preview" class="img-thumbnail" id="editPreviewImg" style="max-width: 200px;" />
+                                            <small class="d-block text-muted mt-1">New image preview</small>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <span asp-validation-for="MainImageUrl" class="text-danger"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label asp-for="GalleryImagesJson" class="font-weight-bold">Gallery Images (JSON)</label>
+                                <textarea asp-for="GalleryImagesJson" class="form-control" rows="3" placeholder='["url1", "url2", "url3"]'></textarea>
+                                <span asp-validation-for="GalleryImagesJson" class="text-danger"></span>
+                                <small class="form-text text-muted">Enter image URLs as JSON array</small>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="card bg-light">
+                                <div class="card-body">
+                                    <h6 class="font-weight-bold text-primary mb-3">Project Settings</h6>
+
+                                    <div class="form-group">
+                                        <label asp-for="ProjectCategoryId" class="font-weight-bold">Category *</label>
+                                        <select asp-for="ProjectCategoryId" asp-items="ViewBag.Categories" class="form-control">
+                                            <option value="">Select Category</option>
+                                        </select>
+                                        <span asp-validation-for="ProjectCategoryId" class="text-danger"></span>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label asp-for="Status" class="font-weight-bold">Status *</label>
+                                        <select asp-for="Status" asp-items="ViewBag.Statuses" class="form-control">
+                                            <option value="">Select Status</option>
+                                        </select>
+                                        <span asp-validation-for="Status" class="text-danger"></span>
+                                    </div>
+
+                                    <hr />
+
+                                    <div class="custom-control custom-checkbox mb-3">
+                                        <input asp-for="IsFeatured" type="checkbox" class="custom-control-input" id="isFeatured" />
+                                        <label class="custom-control-label" for="isFeatured">
+                                            <i class="fas fa-star text-warning"></i> Featured Project
+                                        </label>
+                                    </div>
+
+                                    <div class="custom-control custom-checkbox mb-3">
+                                        <input asp-for="IsActive" type="checkbox" class="custom-control-input" id="isActive" />
+                                        <label class="custom-control-label" for="isActive">
+                                            <i class="fas fa-check-circle text-success"></i> Active
+                                        </label>
+                                    </div>
+
+                                    <hr />
+
+                                    <div class="form-group mb-0">
+                                        <button type="submit" class="btn btn-primary btn-block">
+                                            <i class="fas fa-save"></i> Update Project
+                                        </button>
+                                        <a asp-action="Index" class="btn btn-secondary btn-block mt-2">
+                                            <i class="fas fa-times"></i> Cancel
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        $(document).ready(function () {
+            $('#editUrlTab').on('click', function () {
+                $('#editMainImageFile').val('');
+                $('#editMainImageFile').siblings('.custom-file-label').text('Choose file');
+                $('#editPreviewBox').addClass('d-none');
+            });
+
+            $('#editFileTab').on('click', function () {
+                $('#editMainImageUrl').val('');
+            });
+
+            $('#editMainImageFile').on('change', function () {
+                var file = this.files[0];
+                if (file) {
+                    $(this).siblings('.custom-file-label').addClass('overflow-hidden').text(file.name);
+                    var reader = new FileReader();
+                    reader.onload = function (e) {
+                        $('#editPreviewImg').attr('src', e.target.result);
+                        $('#editPreviewBox').removeClass('d-none');
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+        });
+    </script>
+}

@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Entities.TableModels.Membership
 {
-    public class AppUserLogin:IdentityUserLogin<int>
+    public class AppUserLogin : IdentityUserLogin<int>
     {
     }
 }

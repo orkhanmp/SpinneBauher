@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Entities.TableModels.Content
 {
-    public class ServiceCategory: BaseEntity
+    public class ServiceCategory : BaseEntity
     {
         public string Name { get; set; }
         public string Description { get; set; }

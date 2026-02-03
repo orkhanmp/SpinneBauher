@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Microsoft.AspNetCore.Http;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -12,7 +13,8 @@ namespace Entities.DTOs.ContentDTO.ServiceDTOs
         public string Title { get; set; }
         public string ShortDescription { get; set; }
         public string DetailedDescription { get; set; }
-        public string ImageUrl { get; set; }
+        public string? ImageUrl { get; set; }
+        public IFormFile? ImageFile { get; set; }
         public string IconClass { get; set; }
         public int? ServiceCategoryId { get; set; }
         public int DisplayOrder { get; set; }

@@ -1,7 +1,28 @@
 {
   "Version": 1,
   "WorkspaceRootPath": "C:\\Users\\orkhan\\Desktop\\FinalProject\\SpinneBauher\\SpinneBauher\\",
-  "Documents": [],
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{1A7D638F-07F2-400F-960F-F0F89E755983}|SpinneBauherMVC\\SpinneBauherMVC.csproj|c:\\users\\orkhan\\desktop\\finalproject\\spinnebauher\\spinnebauher\\spinnebauhermvc\\areas\\admin\\views\\shared\\_adminlayout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1A7D638F-07F2-400F-960F-F0F89E755983}|SpinneBauherMVC\\SpinneBauherMVC.csproj|solutionrelative:spinnebauhermvc\\areas\\admin\\views\\shared\\_adminlayout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1A7D638F-07F2-400F-960F-F0F89E755983}|SpinneBauherMVC\\SpinneBauherMVC.csproj|c:\\users\\orkhan\\desktop\\finalproject\\spinnebauher\\spinnebauher\\spinnebauhermvc\\views\\blog\\detail.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1A7D638F-07F2-400F-960F-F0F89E755983}|SpinneBauherMVC\\SpinneBauherMVC.csproj|solutionrelative:spinnebauhermvc\\views\\blog\\detail.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1A7D638F-07F2-400F-960F-F0F89E755983}|SpinneBauherMVC\\SpinneBauherMVC.csproj|c:\\users\\orkhan\\desktop\\finalproject\\spinnebauher\\spinnebauher\\spinnebauhermvc\\views\\shared\\_footer.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1A7D638F-07F2-400F-960F-F0F89E755983}|SpinneBauherMVC\\SpinneBauherMVC.csproj|solutionrelative:spinnebauhermvc\\views\\shared\\_footer.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1A7D638F-07F2-400F-960F-F0F89E755983}|SpinneBauherMVC\\SpinneBauherMVC.csproj|c:\\users\\orkhan\\desktop\\finalproject\\spinnebauher\\spinnebauher\\spinnebauhermvc\\views\\project\\detail.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1A7D638F-07F2-400F-960F-F0F89E755983}|SpinneBauherMVC\\SpinneBauherMVC.csproj|solutionrelative:spinnebauhermvc\\views\\project\\detail.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1A7D638F-07F2-400F-960F-F0F89E755983}|SpinneBauherMVC\\SpinneBauherMVC.csproj|c:\\users\\orkhan\\desktop\\finalproject\\spinnebauher\\spinnebauher\\spinnebauhermvc\\views\\project\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1A7D638F-07F2-400F-960F-F0F89E755983}|SpinneBauherMVC\\SpinneBauherMVC.csproj|solutionrelative:spinnebauhermvc\\views\\project\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
   "DocumentGroupContainers": [
     {
       "Orientation": 0,
@@ -9,8 +30,34 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": -1,
+          "SelectedChildIndex": 0,
           "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "_AdminLayout.cshtml",
+              "DocumentMoniker": "C:\\Users\\orkhan\\Desktop\\FinalProject\\SpinneBauher\\SpinneBauher\\SpinneBauherMVC\\Areas\\Admin\\Views\\Shared\\_AdminLayout.cshtml",
+              "RelativeDocumentMoniker": "SpinneBauherMVC\\Areas\\Admin\\Views\\Shared\\_AdminLayout.cshtml",
+              "ToolTip": "C:\\Users\\orkhan\\Desktop\\FinalProject\\SpinneBauher\\SpinneBauher\\SpinneBauherMVC\\Areas\\Admin\\Views\\Shared\\_AdminLayout.cshtml",
+              "RelativeToolTip": "SpinneBauherMVC\\Areas\\Admin\\Views\\Shared\\_AdminLayout.cshtml",
+              "ViewState": "AgIAAJAAAAAAAAAAAAAcwJ4AAABmAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-03T15:14:30.108Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Detail.cshtml",
+              "DocumentMoniker": "C:\\Users\\orkhan\\Desktop\\FinalProject\\SpinneBauher\\SpinneBauher\\SpinneBauherMVC\\Views\\Blog\\Detail.cshtml",
+              "RelativeDocumentMoniker": "SpinneBauherMVC\\Views\\Blog\\Detail.cshtml",
+              "ToolTip": "C:\\Users\\orkhan\\Desktop\\FinalProject\\SpinneBauher\\SpinneBauher\\SpinneBauherMVC\\Views\\Blog\\Detail.cshtml",
+              "RelativeToolTip": "SpinneBauherMVC\\Views\\Blog\\Detail.cshtml",
+              "ViewState": "AgIAAFQAAAAAAAAAAAAAAF8AAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-03T14:45:12.122Z",
+              "EditorCaption": ""
+            },
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
@@ -18,6 +65,45 @@
             {
               "$type": "Bookmark",
               "Name": "ST:128:0:{75188d03-9892-4ae2-abf1-207126247ce5}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "_Footer.cshtml",
+              "DocumentMoniker": "C:\\Users\\orkhan\\Desktop\\FinalProject\\SpinneBauher\\SpinneBauher\\SpinneBauherMVC\\Views\\Shared\\_Footer.cshtml",
+              "RelativeDocumentMoniker": "SpinneBauherMVC\\Views\\Shared\\_Footer.cshtml",
+              "ToolTip": "C:\\Users\\orkhan\\Desktop\\FinalProject\\SpinneBauher\\SpinneBauher\\SpinneBauherMVC\\Views\\Shared\\_Footer.cshtml",
+              "RelativeToolTip": "SpinneBauherMVC\\Views\\Shared\\_Footer.cshtml",
+              "ViewState": "AgIAADwAAAAAAAAAAAAswGIAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-03T14:42:44.518Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Detail.cshtml",
+              "DocumentMoniker": "C:\\Users\\orkhan\\Desktop\\FinalProject\\SpinneBauher\\SpinneBauher\\SpinneBauherMVC\\Views\\Project\\Detail.cshtml",
+              "RelativeDocumentMoniker": "SpinneBauherMVC\\Views\\Project\\Detail.cshtml",
+              "ToolTip": "C:\\Users\\orkhan\\Desktop\\FinalProject\\SpinneBauher\\SpinneBauher\\SpinneBauherMVC\\Views\\Project\\Detail.cshtml",
+              "RelativeToolTip": "SpinneBauherMVC\\Views\\Project\\Detail.cshtml",
+              "ViewState": "AgIAAEUAAAAAAAAAAAAAAE4AAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-03T14:15:37.194Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\orkhan\\Desktop\\FinalProject\\SpinneBauher\\SpinneBauher\\SpinneBauherMVC\\Views\\Project\\Index.cshtml",
+              "RelativeDocumentMoniker": "SpinneBauherMVC\\Views\\Project\\Index.cshtml",
+              "ToolTip": "C:\\Users\\orkhan\\Desktop\\FinalProject\\SpinneBauher\\SpinneBauher\\SpinneBauherMVC\\Views\\Project\\Index.cshtml",
+              "RelativeToolTip": "SpinneBauherMVC\\Views\\Project\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-03T14:15:34.94Z",
+              "EditorCaption": ""
             }
           ]
         }

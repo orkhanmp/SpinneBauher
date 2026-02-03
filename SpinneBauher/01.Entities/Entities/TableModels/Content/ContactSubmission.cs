@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Entities.TableModels.Content
 {
-    public class ContactSubmission:BaseEntity
+    public class ContactSubmission : BaseEntity
     {
         public string FullName { get; set; }
         public string Email { get; set; }
@@ -16,7 +16,7 @@ namespace Entities.TableModels.Content
         public bool IsRead { get; set; }
         public bool IsReplied { get; set; }
         public DateTime SubmittedDate { get; set; }
-        public string IpAddress { get; set; }
-        public string UserAgent { get; set; }
+        public string? IpAddress { get; set; }
+        public string? UserAgent { get; set; }
     }
 }

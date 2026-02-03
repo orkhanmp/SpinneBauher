@@ -1,0 +1,147 @@
+﻿@model IEnumerable<Entities.DTOs.ContentDTO.ServiceDTOs.ServiceDto>
+
+@{
+    ViewData["Title"] = "Services";
+}
+
+<div class="row">
+    <div class="col-12">
+        <div class="card shadow mb-4">
+            <div class="card-header py-3 d-flex justify-content-between align-items-center">
+                <h6 class="m-0 font-weight-bold text-primary">All Services</h6>
+                <a asp-action="Create" class="btn btn-primary btn-sm">
+                    <i class="fas fa-plus"></i> Add New Service
+                </a>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-bordered dataTable" width="100%" cellspacing="0">
+                        <thead>
+                            <tr>
+                                <th width="5%">Order</th>
+                                <th width="8%">Image</th>
+                                <th width="5%">Icon</th>
+                                <th width="22%">Title</th>
+                                <th width="15%">Category</th>
+                                <th width="30%">Description</th>
+                                <th width="8%" class="text-center">Status</th>
+                                <th width="7%" class="text-center">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model != null && Model.Any())
+                            {
+                                @foreach (var item in Model.OrderBy(x => x.DisplayOrder))
+                                {
+                                    <tr>
+                                        <td class="text-center">
+                                            <span class="badge badge-secondary">@item.DisplayOrder</span>
+                                        </td>
+                                        <td>
+                                            @if (!string.IsNullOrEmpty(item.ImageUrl))
+                                            {
+                                                <img src="@item.ImageUrl" alt="@item.Title" style="width: 50px; height: 50px; object-fit: cover; border-radius: 4px;" />
+                                            }
+                                            else
+                                            {
+                                                <div style="width: 50px; height: 50px; background: #e0e0e0; border-radius: 4px; display: flex; align-items: center; justify-content: center;">
+                                                    <i class="fas fa-image text-muted"></i>
+                                                </div>
+                                            }
+                                        </td>
+                                        <td class="text-center">
+                                            @if (!string.IsNullOrEmpty(item.IconClass))
+                                            {
+                                                <i class="@item.IconClass fa-2x text-primary"></i>
+                                            }
+                                            else
+                                            {
+                                                <i class="fas fa-tools fa-2x text-muted"></i>
+                                            }
+                                        </td>
+                                        <td>
+                                            <strong>@item.Title</strong>
+                                        </td>
+                                        <td>
+                                            @if (!string.IsNullOrEmpty(item.ServiceCategoryName))
+                                            {
+                                                <span class="badge badge-info">@item.ServiceCategoryName</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge badge-secondary">Uncategorized</span>
+                                            }
+                                        </td>
+                                        <td>
+                                            <small class="text-muted">
+                                                @(item.ShortDescription?.Length > 80 ? item.ShortDescription.Substring(0, 80) + "..." : item.ShortDescription)
+                                            </small>
+                                        </td>
+                                        <td class="text-center">
+                                            @if (item.IsActive)
+                                            {
+                                                <span class="badge badge-success">Active</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge badge-secondary">Inactive</span>
+                                            }
+                                        </td>
+                                        <td class="text-center">
+                                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-primary" title="Edit">
+                                                <i class="fas fa-edit"></i>
+                                            </a>
+                                            <button type="button" class="btn btn-sm btn-danger" onclick="confirmDelete(@item.Id, '@item.Title')" title="Delete">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="8" class="text-center">No services found.</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal fade" id="deleteModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Confirm Delete</h5>
+                <button class="close" type="button" data-dismiss="modal">
+                    <span aria-hidden="true">×</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                Are you sure you want to delete the service <strong id="serviceTitle"></strong>?
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" type="button" data-dismiss="modal">Cancel</button>
+                <form id="deleteForm" method="post" style="display:inline;">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-danger">Delete</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function confirmDelete(id, title) {
+            $('#serviceTitle').text(title);
+            $('#deleteForm').attr('action', '@Url.Action("Delete")/' + id);
+            $('#deleteModal').modal('show');
+        }
+    </script>
+}

@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Entities.TableModels.Membership
 {
-    public class AppUserToken: IdentityUserToken<int>
+    public class AppUserToken : IdentityUserToken<int>
     {
     }
 }

@@ -1,0 +1,71 @@
+﻿@model Entities.DTOs.ContentDTO.ProjectCategoryDTOs.CreateProjectCategoryDto
+
+@{
+    ViewData["Title"] = "Create Project Category";
+}
+
+<div class="row">
+    <div class="col-lg-8 offset-lg-2">
+        <div class="card shadow mb-4">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">Create New Project Category</h6>
+            </div>
+            <div class="card-body">
+                <form asp-action="Create" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <div class="form-group">
+                        <label asp-for="Name" class="font-weight-bold">Category Name *</label>
+                        <input asp-for="Name" class="form-control" placeholder="e.g., Residential, Commercial, Industrial" />
+                        <span asp-validation-for="Name" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="Description" class="font-weight-bold">Description</label>
+                        <textarea asp-for="Description" class="form-control" rows="3" placeholder="Brief description of this category"></textarea>
+                        <span asp-validation-for="Description" class="text-danger"></span>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label asp-for="DisplayOrder" class="font-weight-bold">Display Order</label>
+                                <input asp-for="DisplayOrder" type="number" class="form-control" value="0" />
+                                <span asp-validation-for="DisplayOrder" class="text-danger"></span>
+                                <small class="form-text text-muted">Lower numbers appear first</small>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="font-weight-bold d-block">Status</label>
+                                <div class="custom-control custom-checkbox mt-2">
+                                    <input asp-for="IsActive" type="checkbox" class="custom-control-input" id="isActive" checked />
+                                    <label class="custom-control-label" for="isActive">
+                                        <i class="fas fa-check-circle text-success"></i> Active
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr />
+
+                    <div class="form-group mb-0">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Create Category
+                        </button>
+                        <a asp-action="Index" class="btn btn-secondary">
+                            <i class="fas fa-times"></i> Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

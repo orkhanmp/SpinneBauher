@@ -1,0 +1,108 @@
+﻿@model List<Entities.DTOs.ContentDTO.BlogPostDTOs.BlogPostDto>
+@{
+    ViewData["Title"] = "Blog Posts";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="card shadow mb-4">
+    <div class="card-header py-3 d-flex justify-content-between align-items-center">
+        <h6 class="m-0 font-weight-bold text-primary">Blog Posts</h6>
+        <a asp-action="Create" class="btn btn-primary btn-sm">
+            <i class="fas fa-plus"></i> Add New Post
+        </a>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-bordered dataTable" width="100%" cellspacing="0">
+                <thead>
+                    <tr>
+                        <th>Image</th>
+                        <th>Title</th>
+                        <th>Category</th>
+                        <th>Author</th>
+                        <th>Views</th>
+                        <th>Status</th>
+                        <th>Publish Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var post in Model)
+                        {
+                            <tr>
+                                <td>
+                                    @if (!string.IsNullOrEmpty(post.FeaturedImageUrl))
+                                    {
+                                        <img src="@post.FeaturedImageUrl" alt="@post.Title" style="width: 60px; height: 40px; object-fit: cover; border-radius: 4px;" />
+                                    }
+                                    else
+                                    {
+                                        <div style="width: 60px; height: 40px; background: #e9ecef; border-radius: 4px; display: flex; align-items: center; justify-content: center;">
+                                            <i class="fas fa-image text-muted"></i>
+                                        </div>
+                                    }
+                                </td>
+                                <td>
+                                    <strong>@post.Title</strong>
+                                    <br />
+                                    <small class="text-muted">@(post.Summary?.Length > 60 ? post.Summary.Substring(0, 60) + "..." : post.Summary)</small>
+                                </td>
+                                <td><span class="badge badge-info">@post.BlogCategoryName</span></td>
+                                <td>
+                                    @if (!string.IsNullOrEmpty(post.AuthorImageUrl))
+                                    {
+                                        <img src="@post.AuthorImageUrl" alt="@post.AuthorName" class="rounded-circle" style="width: 30px; height: 30px; object-fit: cover;" />
+                                    }
+                                    @post.AuthorName
+                                </td>
+                                <td><i class="fas fa-eye text-muted"></i> @post.ViewCount</td>
+                                <td>
+                                    @if (post.IsPublished)
+                                    {
+                                        <span class="badge badge-success">Published</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge badge-warning">Draft</span>
+                                    }
+                                </td>
+                                <td>@post.PublishDate.ToString("dd MMM yyyy")</td>
+                                <td>
+                                    <a asp-action="Edit" asp-route-id="@post.Id" class="btn btn-sm btn-warning" title="Edit">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                    <button type="button" class="btn btn-sm btn-danger" onclick="deletePost(@post.Id, '@post.Title')" title="Delete">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="8" class="text-center">No blog posts found. <a asp-action="Create">Create one now</a></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<form id="deleteForm" asp-action="Delete" method="post" style="display:none;">
+    <input type="hidden" id="deleteId" name="id" />
+</form>
+
+@section Scripts {
+    <script>
+        function deletePost(id, title) {
+            if (confirm('Are you sure you want to delete "' + title + '"?')) {
+                document.getElementById('deleteId').value = id;
+                document.getElementById('deleteForm').submit();
+            }
+        }
+    </script>
+}

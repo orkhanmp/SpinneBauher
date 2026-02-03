@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Entities.TableModels.Membership
 {
-    public class AppUserClaim: IdentityUserClaim<int>
+    public class AppUserClaim : IdentityUserClaim<int>
     {
     }
 }

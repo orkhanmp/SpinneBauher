@@ -1,0 +1,121 @@
+﻿@model List<Builder.WebUI.Areas.Admin.Controllers.UserListViewModel>
+
+@{
+    ViewData["Title"] = "User Management";
+}
+
+<div class="row">
+    <div class="col-12">
+        <div class="card shadow mb-4">
+            <div class="card-header py-3 d-flex justify-content-between align-items-center">
+                <h6 class="m-0 font-weight-bold text-primary">
+                    <i class="fas fa-users-cog"></i> User Management
+                </h6>
+                <a asp-action="Create" class="btn btn-primary btn-sm">
+                    <i class="fas fa-user-plus"></i> Add New Admin
+                </a>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-bordered dataTable" width="100%" cellspacing="0">
+                        <thead>
+                            <tr>
+                                <th width="20%">Name</th>
+                                <th width="15%">Username</th>
+                                <th width="25%">Email</th>
+                                <th width="15%">Roles</th>
+                                <th width="10%" class="text-center">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model != null && Model.Any())
+                            {
+                                @foreach (var user in Model)
+                                {
+                                    <tr>
+                                        <td>
+                                            <strong>@user.FirstName @user.LastName</strong>
+                                        </td>
+                                        <td>@user.UserName</td>
+                                        <td>
+                                            <a href="mailto:@user.Email">@user.Email</a>
+                                        </td>
+                                        <td>
+                                            @if (user.Roles.Contains("SuperAdmin"))
+                                            {
+                                                <span class="badge badge-danger">@user.Roles</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge badge-primary">@user.Roles</span>
+                                            }
+                                        </td>
+                                        <td class="text-center">
+                                            @if (!user.Roles.Contains("SuperAdmin"))
+                                            {
+                                                <button type="button" class="btn btn-sm btn-danger" 
+                                                        onclick="confirmDelete(@user.Id, '@user.FirstName @user.LastName')" 
+                                                        title="Delete">
+                                                    <i class="fas fa-trash"></i>
+                                                </button>
+                                            }
+                                            else
+                                            {
+                                                <span class="text-muted small">
+                                                    <i class="fas fa-shield-alt"></i> Protected
+                                                </span>
+                                            }
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="5" class="text-center">No users found.</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal fade" id="deleteModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Confirm Delete</h5>
+                <button class="close" type="button" data-dismiss="modal">
+                    <span aria-hidden="true">×</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to delete user <strong id="userName"></strong>?</p>
+                <div class="alert alert-warning">
+                    <i class="fas fa-exclamation-triangle"></i> This action cannot be undone.
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" type="button" data-dismiss="modal">Cancel</button>
+                <form id="deleteForm" method="post" style="display:inline;">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-danger">Delete User</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function confirmDelete(id, name) {
+            $('#userName').text(name);
+            $('#deleteForm').attr('action', '@Url.Action("Delete")/' + id);
+            $('#deleteModal').modal('show');
+        }
+    </script>
+}

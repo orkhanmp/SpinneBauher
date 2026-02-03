@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Core.Result.Concrete
 {
-    public class Result: IResult
+    public class Result : IResult
     {
         public bool Success { get; }
 
