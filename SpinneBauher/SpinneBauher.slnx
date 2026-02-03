@@ -5,4 +5,11 @@
   <Folder Name="/01.Entities/">
     <Project Path="01.Entities/Entities/Entities.csproj" Id="358bb968-1e8e-4f80-bede-13bf3f245db2" />
   </Folder>
+  <Folder Name="/02.DAL/">
+    <Project Path="02.DAL/DAL/DAL.csproj" Id="8a6663b1-960c-47bf-92b1-e00a5ed759d4" />
+  </Folder>
+  <Folder Name="/03.BLL/">
+    <Project Path="03.BLL/BLL/BLL.csproj" Id="3e4b6a1b-2dfb-4ced-8645-c20709dae22e" />
+  </Folder>
+  <Project Path="SpinneBauherMVC/SpinneBauherMVC.csproj" Id="1a7d638f-07f2-400f-960f-f0f89e755983" />
 </Solution>

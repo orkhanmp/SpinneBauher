@@ -7,9 +7,9 @@ using System.Threading.Tasks;
 
 namespace Entities.TableModels.Content
 {
-    public class Service: BaseEntity
+    public class Service : BaseEntity
     {
-        public string Title { get; set; } 
+        public string Title { get; set; }
         public string ShortDescription { get; set; }
         public string DetailedDescription { get; set; }
         public string ImageUrl { get; set; }

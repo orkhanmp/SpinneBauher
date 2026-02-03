@@ -1,0 +1,117 @@
+﻿@model Entities.DTOs.ContentDTO.AboutDTOs.AboutDto
+
+@{
+    ViewData["Title"] = "About Section";
+}
+
+<div class="row">
+    <div class="col-12">
+        <div class="card shadow mb-4">
+            <div class="card-header py-3 d-flex justify-content-between align-items-center">
+                <h6 class="m-0 font-weight-bold text-primary">About Section</h6>
+                <a asp-action="Edit" class="btn btn-primary btn-sm">
+                    <i class="fas fa-edit"></i> Edit About Section
+                </a>
+            </div>
+            <div class="card-body">
+                @if (Model != null)
+                {
+                    <div class="row">
+                        <div class="col-md-5">
+                            @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                            {
+                                <img src="@Model.ImageUrl" alt="About Image" class="img-fluid rounded shadow-sm mb-3" />
+                            }
+                            else
+                            {
+                                <div class="bg-light p-5 text-center rounded">
+                                    <i class="fas fa-image fa-3x text-muted"></i>
+                                    <p class="mt-3 text-muted">No image set</p>
+                                </div>
+                            }
+
+                            <div class="card bg-light mt-3">
+                                <div class="card-body">
+                                    <h6 class="font-weight-bold text-primary mb-3">Statistics</h6>
+                                    <div class="row text-center">
+                                        <div class="col-6 mb-3">
+                                            <div class="border-right">
+                                                <h4 class="text-primary font-weight-bold">@Model.ExpertWorkers</h4>
+                                                <small class="text-muted">Expert Workers</small>
+                                            </div>
+                                        </div>
+                                        <div class="col-6 mb-3">
+                                            <h4 class="text-success font-weight-bold">@Model.HappyClients</h4>
+                                            <small class="text-muted">Happy Clients</small>
+                                        </div>
+                                        <div class="col-6">
+                                            <div class="border-right">
+                                                <h4 class="text-info font-weight-bold">@Model.CompletedProjects</h4>
+                                                <small class="text-muted">Completed Projects</small>
+                                            </div>
+                                        </div>
+                                        <div class="col-6">
+                                            <h4 class="text-warning font-weight-bold">@Model.RunningProjects</h4>
+                                            <small class="text-muted">Running Projects</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-7">
+                            <div class="mb-4">
+                                @if (!string.IsNullOrEmpty(Model.SubTitle))
+                                {
+                                    <p class="text-primary font-weight-bold mb-2">
+                                        <i class="fas fa-minus"></i> @Model.SubTitle
+                                    </p>
+                                }
+                                <h2 class="font-weight-bold text-gray-800 mb-3">@Model.MainHeading</h2>
+                            </div>
+
+                            <div class="mb-3">
+                                <h6 class="font-weight-bold text-gray-700 mb-2">Description</h6>
+                                <p class="text-gray-600">@Model.Description</p>
+                            </div>
+
+                            @if (!string.IsNullOrEmpty(Model.SecondDescription))
+                            {
+                                <div class="mb-3">
+                                    <h6 class="font-weight-bold text-gray-700 mb-2">Additional Information</h6>
+                                    <p class="text-gray-600">@Model.SecondDescription</p>
+                                </div>
+                            }
+
+                            @if (!string.IsNullOrEmpty(Model.ButtonText) && !string.IsNullOrEmpty(Model.ButtonUrl))
+                            {
+                                <div class="mt-4">
+                                    <h6 class="font-weight-bold text-gray-700 mb-2">Call to Action</h6>
+                                    <a href="@Model.ButtonUrl" class="btn btn-primary" target="_blank">
+                                        @Model.ButtonText <i class="fas fa-arrow-right ml-2"></i>
+                                    </a>
+                                </div>
+                            }
+
+                            <hr class="my-4" />
+
+                            <div class="text-muted small">
+                                <i class="fas fa-clock"></i> Last updated: @Model.UpdatedDate.ToString("dd/MM/yyyy HH:mm")
+                            </div>
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    <div class="text-center py-5">
+                        <i class="fas fa-info-circle fa-3x text-muted mb-3"></i>
+                        <p class="text-muted">About section not configured yet.</p>
+                        <a asp-action="Edit" class="btn btn-primary">
+                            <i class="fas fa-edit"></i> Configure Now
+                        </a>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

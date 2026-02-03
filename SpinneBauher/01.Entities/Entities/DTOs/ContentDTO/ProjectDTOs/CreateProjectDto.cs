@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Microsoft.AspNetCore.Http;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -17,7 +18,8 @@ namespace Entities.DTOs.ContentDTO.ProjectDTOs
         public DateTime? StartDate { get; set; }
         public DateTime? EndDate { get; set; }
         public string Status { get; set; }
-        public string MainImageUrl { get; set; }
+        public string? MainImageUrl { get; set; }
+        public IFormFile? ImageFile { get; set; }
         public string GalleryImagesJson { get; set; }
         public int ProjectCategoryId { get; set; }
         public bool IsFeatured { get; set; }

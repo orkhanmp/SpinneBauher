@@ -1,0 +1,249 @@
+﻿@model Entities.DTOs.ContentDTO.TeamMamberDTOs.CreateTeamMemberDto
+
+@{
+    ViewData["Title"] = "Create Team Member";
+}
+
+<div class="row">
+    <div class="col-12">
+        <div class="card shadow mb-4">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">Add New Team Member</h6>
+            </div>
+            <div class="card-body">
+                <form asp-action="Create" method="post" enctype="multipart/form-data">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <div class="row">
+                        <div class="col-md-8">
+                            <h5 class="text-primary mb-3">
+                                <i class="fas fa-user"></i> Personal Information
+                            </h5>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label asp-for="FullName" class="font-weight-bold">Full Name *</label>
+                                        <input asp-for="FullName" class="form-control" placeholder="John Doe" />
+                                        <span asp-validation-for="FullName" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label asp-for="Position" class="font-weight-bold">Position *</label>
+                                        <input asp-for="Position" class="form-control" placeholder="Project Manager" />
+                                        <span asp-validation-for="Position" class="text-danger"></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label asp-for="Bio" class="font-weight-bold">Biography</label>
+                                <textarea asp-for="Bio" class="form-control" rows="4" placeholder="Brief professional biography"></textarea>
+                                <span asp-validation-for="Bio" class="text-danger"></span>
+                            </div>
+
+                            <!-- Photo: URL veya File Upload -->
+                            <div class="form-group">
+                                <label class="font-weight-bold">Photo</label>
+
+                                <ul class="nav nav-tabs mb-2">
+                                    <li class="nav-item">
+                                        <a class="nav-link active" id="createUrlTab" data-toggle="tab" href="#createUrlPanel" role="tab">
+                                            <i class="fas fa-link"></i> URL
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link" id="createFileTab" data-toggle="tab" href="#createFilePanel" role="tab">
+                                            <i class="fas fa-upload"></i> Upload
+                                        </a>
+                                    </li>
+                                </ul>
+
+                                <div class="tab-content">
+                                    <div class="tab-pane fade show active" id="createUrlPanel" role="tabpanel">
+                                        <input asp-for="ImageUrl" class="form-control" placeholder="https://example.com/photo.jpg" id="createImageUrl" />
+                                        <small class="form-text text-muted">Enter the full URL of the photo</small>
+                                        <div class="mt-2 d-none" id="createUrlPreviewBox">
+                                            <img src="" alt="Preview" class="rounded-circle" id="createUrlPreviewImg" style="width: 120px; height: 120px; object-fit: cover;" />
+                                        </div>
+                                    </div>
+                                    <div class="tab-pane fade" id="createFilePanel" role="tabpanel">
+                                        <div class="custom-file">
+                                            <input asp-for="ImageFile" type="file" class="custom-file-input" id="createImageFile" accept="image/*" />
+                                            <label class="custom-file-label" for="createImageFile">Choose file</label>
+                                        </div>
+                                        <small class="form-text text-muted">Upload a photo from your device (JPG, PNG, etc.)</small>
+                                        <div class="mt-2 d-none" id="createFilePreviewBox">
+                                            <img src="" alt="Preview" class="rounded-circle" id="createFilePreviewImg" style="width: 120px; height: 120px; object-fit: cover;" />
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <span asp-validation-for="ImageUrl" class="text-danger"></span>
+                            </div>
+
+                            <hr class="my-4" />
+
+                            <h5 class="text-primary mb-3">
+                                <i class="fas fa-address-book"></i> Contact Information
+                            </h5>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label asp-for="Email" class="font-weight-bold">Email</label>
+                                        <input asp-for="Email" type="email" class="form-control" placeholder="john.doe@company.com" />
+                                        <span asp-validation-for="Email" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label asp-for="Phone" class="font-weight-bold">Phone</label>
+                                        <input asp-for="Phone" class="form-control" placeholder="+1 234 567 8900" />
+                                        <span asp-validation-for="Phone" class="text-danger"></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <hr class="my-4" />
+
+                            <h5 class="text-primary mb-3">
+                                <i class="fas fa-share-alt"></i> Social Media Links
+                            </h5>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label asp-for="FacebookUrl" class="font-weight-bold">
+                                            <i class="fab fa-facebook text-primary"></i> Facebook
+                                        </label>
+                                        <input asp-for="FacebookUrl" class="form-control" placeholder="https://facebook.com/profile" />
+                                        <span asp-validation-for="FacebookUrl" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label asp-for="TwitterUrl" class="font-weight-bold">
+                                            <i class="fab fa-twitter text-info"></i> Twitter
+                                        </label>
+                                        <input asp-for="TwitterUrl" class="form-control" placeholder="https://twitter.com/handle" />
+                                        <span asp-validation-for="TwitterUrl" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label asp-for="LinkedInUrl" class="font-weight-bold">
+                                            <i class="fab fa-linkedin text-primary"></i> LinkedIn
+                                        </label>
+                                        <input asp-for="LinkedInUrl" class="form-control" placeholder="https://linkedin.com/in/profile" />
+                                        <span asp-validation-for="LinkedInUrl" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label asp-for="InstagramUrl" class="font-weight-bold">
+                                            <i class="fab fa-instagram text-danger"></i> Instagram
+                                        </label>
+                                        <input asp-for="InstagramUrl" class="form-control" placeholder="https://instagram.com/profile" />
+                                        <span asp-validation-for="InstagramUrl" class="text-danger"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="card bg-light">
+                                <div class="card-body">
+                                    <h6 class="font-weight-bold text-primary mb-3">Member Settings</h6>
+
+                                    <div class="form-group">
+                                        <label asp-for="TeamCategoryId" class="font-weight-bold">Category</label>
+                                        <select asp-for="TeamCategoryId" asp-items="ViewBag.Categories" class="form-control">
+                                            <option value="">Select Category</option>
+                                        </select>
+                                        <span asp-validation-for="TeamCategoryId" class="text-danger"></span>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label asp-for="DisplayOrder" class="font-weight-bold">Display Order</label>
+                                        <input asp-for="DisplayOrder" type="number" class="form-control" value="0" />
+                                        <span asp-validation-for="DisplayOrder" class="text-danger"></span>
+                                        <small class="form-text text-muted">Lower numbers appear first</small>
+                                    </div>
+
+                                    <hr />
+
+                                    <div class="custom-control custom-checkbox mb-3">
+                                        <input asp-for="IsActive" type="checkbox" class="custom-control-input" id="isActive" checked />
+                                        <label class="custom-control-label" for="isActive">
+                                            <i class="fas fa-check-circle text-success"></i> Active
+                                        </label>
+                                    </div>
+
+                                    <hr />
+
+                                    <div class="form-group mb-0">
+                                        <button type="submit" class="btn btn-primary btn-block">
+                                            <i class="fas fa-save"></i> Add Member
+                                        </button>
+                                        <a asp-action="Index" class="btn btn-secondary btn-block mt-2">
+                                            <i class="fas fa-times"></i> Cancel
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        $(document).ready(function () {
+            // Tab değiştirince karşı tarafı temizle
+            $('#createUrlTab').on('click', function () {
+                $('#createImageFile').val('');
+                $('#createImageFile').siblings('.custom-file-label').text('Choose file');
+                $('#createFilePreviewBox').addClass('d-none');
+            });
+
+            $('#createFileTab').on('click', function () {
+                $('#createImageUrl').val('');
+                $('#createUrlPreviewBox').addClass('d-none');
+            });
+
+            // URL girilince preview göster
+            $('#createImageUrl').on('input', function () {
+                var url = $(this).val().trim();
+                if (url) {
+                    $('#createUrlPreviewImg').attr('src', url);
+                    $('#createUrlPreviewBox').removeClass('d-none');
+                } else {
+                    $('#createUrlPreviewBox').addClass('d-none');
+                }
+            });
+
+            // File seçilince label ve preview güncelle
+            $('#createImageFile').on('change', function () {
+                var file = this.files[0];
+                if (file) {
+                    $(this).siblings('.custom-file-label').addClass('overflow-hidden').text(file.name);
+                    var reader = new FileReader();
+                    reader.onload = function (e) {
+                        $('#createFilePreviewImg').attr('src', e.target.result);
+                        $('#createFilePreviewBox').removeClass('d-none');
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+        });
+    </script>
+}

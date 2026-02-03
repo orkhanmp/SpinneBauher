@@ -7,10 +7,10 @@ using System.Threading.Tasks;
 
 namespace Entities.TableModels.Content
 {
-    public class TeamMember:BaseEntity
+    public class TeamMember : BaseEntity
     {
         public string FullName { get; set; }
-        public string Position { get; set; } 
+        public string Position { get; set; }
         public string Bio { get; set; }
         public string ImageUrl { get; set; }
         public string Email { get; set; }

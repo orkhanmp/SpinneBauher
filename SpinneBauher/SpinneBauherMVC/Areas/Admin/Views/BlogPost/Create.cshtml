@@ -1,0 +1,171 @@
+﻿@model Entities.DTOs.ContentDTO.BlogPostDTOs.CreateBlogPostDto
+@{
+    ViewData["Title"] = "Create Blog Post";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="card shadow mb-4">
+    <div class="card-header py-3">
+        <h6 class="m-0 font-weight-bold text-primary">Create New Blog Post</h6>
+    </div>
+    <div class="card-body">
+        <form asp-action="Create" method="post">
+            <div class="row">
+                <div class="col-md-8">
+                    <div class="form-group">
+                        <label asp-for="Title" class="font-weight-bold">Title *</label>
+                        <input asp-for="Title" class="form-control form-control-lg" placeholder="Enter post title" />
+                        <span asp-validation-for="Title" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="Slug" class="font-weight-bold">Slug *</label>
+                        <input asp-for="Slug" class="form-control" placeholder="e.g., my-blog-post" />
+                        <span asp-validation-for="Slug" class="text-danger"></span>
+                        <small class="form-text text-muted">URL-friendly version (auto-generated from title)</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="Summary" class="font-weight-bold">Summary *</label>
+                        <textarea asp-for="Summary" class="form-control" rows="3" placeholder="Brief summary of the post (shown in listings)"></textarea>
+                        <span asp-validation-for="Summary" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="Content" class="font-weight-bold">Content *</label>
+                        <textarea asp-for="Content" class="form-control" rows="20" placeholder="Write your blog post content here... (HTML supported)" style="font-family: monospace;"></textarea>
+                        <span asp-validation-for="Content" class="text-danger"></span>
+                        <small class="form-text text-muted">You can use HTML tags for formatting</small>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card mb-3 border-left-primary">
+                        <div class="card-header bg-primary text-white">
+                            <i class="fas fa-cog"></i> Publish Settings
+                        </div>
+                        <div class="card-body">
+                            <div class="form-group">
+                                <label asp-for="BlogCategoryId" class="font-weight-bold">Category *</label>
+                                <select asp-for="BlogCategoryId" class="form-control" asp-items="ViewBag.Categories">
+                                    <option value="">-- Select Category --</option>
+                                </select>
+                                <span asp-validation-for="BlogCategoryId" class="text-danger"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label asp-for="PublishDate" class="font-weight-bold">Publish Date *</label>
+                                <input asp-for="PublishDate" type="datetime-local" class="form-control" />
+                                <span asp-validation-for="PublishDate" class="text-danger"></span>
+                            </div>
+
+                            <div class="form-group mb-0">
+                                <div class="custom-control custom-switch">
+                                    <input asp-for="IsPublished" type="checkbox" class="custom-control-input" id="isPublished" checked />
+                                    <label class="custom-control-label font-weight-bold" for="isPublished">
+                                        <i class="fas fa-eye"></i> Publish Immediately
+                                    </label>
+                                </div>
+                                <small class="form-text text-muted">Uncheck to save as draft</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card mb-3 border-left-info">
+                        <div class="card-header bg-info text-white">
+                            <i class="fas fa-image"></i> Featured Image
+                        </div>
+                        <div class="card-body">
+                            <div class="form-group">
+                                <label asp-for="FeaturedImageUrl" class="font-weight-bold">Image URL</label>
+                                <input asp-for="FeaturedImageUrl" class="form-control" placeholder="https://example.com/image.jpg" id="featuredImage" />
+                                <span asp-validation-for="FeaturedImageUrl" class="text-danger"></span>
+                            </div>
+                            <div id="imagePreview" style="display:none;">
+                                <img id="previewImg" src="" alt="Preview" class="img-fluid rounded border" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card mb-3 border-left-success">
+                        <div class="card-header bg-success text-white">
+                            <i class="fas fa-user"></i> Author Info
+                        </div>
+                        <div class="card-body">
+                            <div class="form-group">
+                                <label asp-for="AuthorName" class="font-weight-bold">Author Name *</label>
+                                <input asp-for="AuthorName" class="form-control" placeholder="John Doe" />
+                                <span asp-validation-for="AuthorName" class="text-danger"></span>
+                            </div>
+
+                            <div class="form-group mb-0">
+                                <label asp-for="AuthorImageUrl" class="font-weight-bold">Author Image URL</label>
+                                <input asp-for="AuthorImageUrl" class="form-control" placeholder="https://example.com/author.jpg" />
+                                <span asp-validation-for="AuthorImageUrl" class="text-danger"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card mb-3 border-left-warning">
+                        <div class="card-header bg-warning text-white">
+                            <i class="fas fa-tags"></i> Tags
+                        </div>
+                        <div class="card-body">
+                            <div class="form-group mb-0">
+                                <label asp-for="Tags" class="font-weight-bold">Tags</label>
+                                <input asp-for="Tags" class="form-control" placeholder="technology, web, design" />
+                                <span asp-validation-for="Tags" class="text-danger"></span>
+                                <small class="form-text text-muted">Comma-separated tags</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <hr />
+
+            <div class="form-group">
+                <button type="submit" class="btn btn-primary btn-lg">
+                    <i class="fas fa-save"></i> Create Blog Post
+                </button>
+                <a asp-action="Index" class="btn btn-secondary btn-lg">
+                    <i class="fas fa-times"></i> Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        $(document).ready(function() {
+            // Auto-generate slug from title
+            $('#Title').on('input', function() {
+                var title = $(this).val();
+                var slug = title.toLowerCase()
+                    .replace(/[^a-z0-9\s-]/g, '')
+                    .replace(/\s+/g, '-')
+                    .replace(/-+/g, '-')
+                    .replace(/^-+|-+$/g, '');
+                $('#Slug').val(slug);
+            });
+
+            // Image preview
+            $('#featuredImage').on('input', function() {
+                var url = $(this).val();
+                if (url) {
+                    $('#previewImg').attr('src', url);
+                    $('#imagePreview').fadeIn();
+                } else {
+                    $('#imagePreview').fadeOut();
+                }
+            });
+
+            // Set default publish date to now
+            var now = new Date();
+            now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+            $('#PublishDate').val(now.toISOString().slice(0, 16));
+        });
+    </script>
+}

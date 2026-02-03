@@ -1,0 +1,191 @@
+﻿@model Entities.DTOs.ContentDTO.ContactSubmissionDTOs.ContactSubmissionDto
+
+@{
+    ViewData["Title"] = "Message Details";
+}
+
+<div class="row mb-3">
+    <div class="col-12">
+        <a asp-action="Index" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i> Back to Messages
+        </a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8 offset-lg-2">
+        <div class="card shadow mb-4">
+            <div class="card-header py-3 d-flex justify-content-between align-items-center">
+                <h6 class="m-0 font-weight-bold text-primary">
+                    <i class="fas fa-envelope-open"></i> Message Details
+                </h6>
+                <div>
+                    @if (!Model.IsRead)
+                    {
+                        <span class="badge badge-primary">Unread</span>
+                    }
+                    @if (Model.IsReplied)
+                    {
+                        <span class="badge badge-success">Replied</span>
+                    }
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <h6 class="text-muted small mb-1">FROM</h6>
+                        <p class="mb-0">
+                            <strong><i class="fas fa-user text-primary"></i> @Model.FullName</strong>
+                        </p>
+                    </div>
+                    <div class="col-md-6">
+                        <h6 class="text-muted small mb-1">EMAIL</h6>
+                        <p class="mb-0">
+                            <a href="mailto:@Model.Email" class="text-primary">
+                                <i class="fas fa-envelope"></i> @Model.Email
+                            </a>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-12">
+                        <h6 class="text-muted small mb-1">SUBJECT</h6>
+                        <p class="mb-0"><strong>@Model.Subject</strong></p>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-12">
+                        <h6 class="text-muted small mb-1">DATE RECEIVED</h6>
+                        <p class="mb-0">
+                            <i class="fas fa-clock text-muted"></i> @Model.SubmittedDate.ToString("dddd, dd MMMM yyyy HH:mm")
+                        </p>
+                    </div>
+                </div>
+
+                <hr />
+
+                <div class="mb-4">
+                    <h6 class="text-muted small mb-2">MESSAGE</h6>
+                    <div class="bg-light p-3 rounded" style="white-space: pre-wrap;">@Model.Message</div>
+                </div>
+
+                <hr />
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <a href="mailto:@Model.Email?subject=Re: @Model.Subject" class="btn btn-success btn-block">
+                            <i class="fas fa-reply"></i> Reply via Email
+                        </a>
+                    </div>
+                    <div class="col-md-6">
+                        @if (!Model.IsRead)
+                        {
+                            <form asp-action="MarkAsRead" asp-route-id="@Model.Id" method="post" class="d-inline w-100">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-primary btn-block">
+                                    <i class="fas fa-check"></i> Mark as Read
+                                </button>
+                            </form>
+                        }
+                        else
+                        {
+                            <button class="btn btn-outline-secondary btn-block" disabled>
+                                <i class="fas fa-check-circle"></i> Already Read
+                            </button>
+                        }
+                    </div>
+                </div>
+
+                <div class="row mt-2">
+                    <div class="col-12">
+                        <button type="button" class="btn btn-danger btn-block" onclick="confirmDelete(@Model.Id, '@Model.FullName')">
+                            <i class="fas fa-trash"></i> Delete Message
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Additional Info Card -->
+        <div class="card shadow mb-4">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">
+                    <i class="fas fa-info-circle"></i> Message Info
+                </h6>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-4">
+                        <div class="border-right">
+                            <h6 class="text-muted small">STATUS</h6>
+                            @if (Model.IsRead)
+                            {
+                                <span class="badge badge-success">Read</span>
+                            }
+                            else
+                            {
+                                <span class="badge badge-primary">Unread</span>
+                            }
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="border-right">
+                            <h6 class="text-muted small">REPLIED</h6>
+                            @if (Model.IsReplied)
+                            {
+                                <i class="fas fa-check-circle fa-2x text-success"></i>
+                            }
+                            else
+                            {
+                                <i class="fas fa-times-circle fa-2x text-muted"></i>
+                            }
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <h6 class="text-muted small">MESSAGE ID</h6>
+                        <strong>#@Model.Id</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal fade" id="deleteModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Confirm Delete</h5>
+                <button class="close" type="button" data-dismiss="modal">
+                    <span aria-hidden="true">×</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                Are you sure you want to delete this message from <strong id="senderName"></strong>?
+                <div class="alert alert-warning mt-3">
+                    <i class="fas fa-exclamation-triangle"></i> This action cannot be undone.
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" type="button" data-dismiss="modal">Cancel</button>
+                <form id="deleteForm" method="post" style="display:inline;">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-danger">Delete</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function confirmDelete(id, name) {
+            $('#senderName').text(name);
+            $('#deleteForm').attr('action', '@Url.Action("Delete")/' + id);
+            $('#deleteModal').modal('show');
+        }
+    </script>
+}

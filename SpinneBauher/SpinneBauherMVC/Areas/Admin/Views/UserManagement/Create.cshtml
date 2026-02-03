@@ -1,0 +1,83 @@
+﻿@model Entities.DTOs.AuthDTO.RegisterDTO
+
+@{
+    ViewData["Title"] = "Add New Admin";
+}
+
+<div class="row">
+    <div class="col-lg-8 offset-lg-2">
+        <div class="card shadow mb-4">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">
+                    <i class="fas fa-user-plus"></i> Add New Admin User
+                </h6>
+            </div>
+            <div class="card-body">
+                <form asp-action="Create" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label asp-for="Name" class="font-weight-bold">First Name *</label>
+                                <input asp-for="Name" class="form-control" placeholder="John" />
+                                <span asp-validation-for="Name" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label asp-for="Surname" class="font-weight-bold">Last Name *</label>
+                                <input asp-for="Surname" class="form-control" placeholder="Doe" />
+                                <span asp-validation-for="Surname" class="text-danger"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="UserName" class="font-weight-bold">Username *</label>
+                        <input asp-for="UserName" class="form-control" placeholder="johndoe" />
+                        <span asp-validation-for="UserName" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="Email" class="font-weight-bold">Email *</label>
+                        <input asp-for="Email" type="email" class="form-control" placeholder="john.doe@example.com" />
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="Password" class="font-weight-bold">Password *</label>
+                        <input asp-for="Password" type="password" class="form-control" placeholder="Enter strong password" />
+                        <span asp-validation-for="Password" class="text-danger"></span>
+                        <small class="form-text text-muted">
+                            <i class="fas fa-info-circle"></i>
+                            Password must be at least 6 characters long and contain uppercase, lowercase, and digit.
+                        </small>
+                    </div>
+
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle"></i>
+                        <strong>Note:</strong> New user will be assigned the "Admin" role by default.
+                    </div>
+
+                    <hr />
+
+                    <div class="form-group mb-0">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Create Admin User
+                        </button>
+                        <a asp-action="Index" class="btn btn-secondary">
+                            <i class="fas fa-times"></i> Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

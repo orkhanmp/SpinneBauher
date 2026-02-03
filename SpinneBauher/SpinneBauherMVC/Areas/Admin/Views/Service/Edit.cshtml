@@ -1,0 +1,184 @@
+﻿@model Entities.DTOs.ContentDTO.ServiceDTOs.UpdateServiceDto
+
+@{
+    ViewData["Title"] = "Edit Service";
+}
+
+<div class="row">
+    <div class="col-12">
+        <div class="card shadow mb-4">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">Edit Service</h6>
+            </div>
+            <div class="card-body">
+                <form asp-action="Edit" method="post" enctype="multipart/form-data">
+                    <input asp-for="Id" type="hidden" />
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <div class="row">
+                        <div class="col-md-8">
+                            <div class="form-group">
+                                <label asp-for="Title" class="font-weight-bold">Service Title *</label>
+                                <input asp-for="Title" class="form-control" placeholder="e.g., Building Construction" />
+                                <span asp-validation-for="Title" class="text-danger"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label asp-for="ShortDescription" class="font-weight-bold">Short Description *</label>
+                                <textarea asp-for="ShortDescription" class="form-control" rows="2" placeholder="Brief description for cards"></textarea>
+                                <span asp-validation-for="ShortDescription" class="text-danger"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label asp-for="DetailedDescription" class="font-weight-bold">Detailed Description</label>
+                                <textarea asp-for="DetailedDescription" class="form-control" rows="5" placeholder="Full service description"></textarea>
+                                <span asp-validation-for="DetailedDescription" class="text-danger"></span>
+                            </div>
+
+                            <!-- Image Section -->
+                            <div class="form-group">
+                                <label class="font-weight-bold">Service Image</label>
+
+                                <!-- File Upload -->
+                                <div class="custom-file mb-2">
+                                    <input asp-for="ImageFile" type="file" class="custom-file-input" id="imageFile" accept="image/*" />
+                                    <label class="custom-file-label" for="imageFile">Choose new image...</label>
+                                </div>
+
+                                <div class="text-center text-muted my-2"><small>— OR —</small></div>
+
+                                <!-- URL Input -->
+                                <input asp-for="ImageUrl" class="form-control" placeholder="https://example.com/image.jpg" id="imageUrl" />
+                                <span asp-validation-for="ImageUrl" class="text-danger"></span>
+                                <small class="form-text text-muted">Upload a new image or change URL. Max 5MB (jpg, jpeg, png, gif, webp)</small>
+
+                                <!-- Preview - Mevcut resim varsa baştan göster -->
+                                <div id="imagePreview" class="mt-2" style="display:@(string.IsNullOrEmpty(Model.ImageUrl) ? "none" : "block");">
+                                    <img id="previewImg" src="@Model.ImageUrl" alt="Preview" class="img-thumbnail" style="max-width: 300px;" />
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label asp-for="IconClass" class="font-weight-bold">Icon Class</label>
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text" id="iconPreview">
+                                            @if (!string.IsNullOrEmpty(Model.IconClass))
+                                            {
+                                                <i class="@Model.IconClass"></i>
+                                            }
+                                            else
+                                            {
+                                                <i class="fas fa-tools"></i>
+                                            }
+                                        </span>
+                                    </div>
+                                    <input asp-for="IconClass" class="form-control" id="iconInput" placeholder="e.g., fas fa-hammer" />
+                                </div>
+                                <span asp-validation-for="IconClass" class="text-danger"></span>
+                                <small class="form-text text-muted">FontAwesome icon class</small>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="card bg-light">
+                                <div class="card-body">
+                                    <h6 class="font-weight-bold text-primary mb-3">Service Settings</h6>
+
+                                    <div class="form-group">
+                                        <label asp-for="ServiceCategoryId" class="font-weight-bold">Category</label>
+                                        <select asp-for="ServiceCategoryId" asp-items="ViewBag.Categories" class="form-control">
+                                            <option value="">Select Category</option>
+                                        </select>
+                                        <span asp-validation-for="ServiceCategoryId" class="text-danger"></span>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label asp-for="DisplayOrder" class="font-weight-bold">Display Order</label>
+                                        <input asp-for="DisplayOrder" type="number" class="form-control" />
+                                        <span asp-validation-for="DisplayOrder" class="text-danger"></span>
+                                        <small class="form-text text-muted">Lower numbers appear first</small>
+                                    </div>
+
+                                    <hr />
+
+                                    <div class="custom-control custom-checkbox mb-3">
+                                        <input asp-for="IsActive" type="checkbox" class="custom-control-input" id="isActive" />
+                                        <label class="custom-control-label" for="isActive">
+                                            <i class="fas fa-check-circle text-success"></i> Active
+                                        </label>
+                                    </div>
+
+                                    <hr />
+
+                                    <div class="form-group mb-0">
+                                        <button type="submit" class="btn btn-primary btn-block">
+                                            <i class="fas fa-save"></i> Update Service
+                                        </button>
+                                        <a asp-action="Index" class="btn btn-secondary btn-block">
+                                            <i class="fas fa-times"></i> Cancel
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        $(document).ready(function () {
+            // Custom file input label güncelleme
+            $('#imageFile').change(function () {
+                var file = this.files[0];
+                if (file) {
+                    $(this).next('.custom-file-label').text(file.name);
+
+                    // File preview
+                    var reader = new FileReader();
+                    reader.onload = function (e) {
+                        $('#imagePreview').show();
+                        $('#previewImg').attr('src', e.target.result);
+                    }
+                    reader.readAsDataURL(file);
+
+                    // URL inputu boşalt
+                    $('#imageUrl').val('');
+                }
+            });
+
+            // URL input preview
+            $('#imageUrl').on('input', function () {
+                var url = $(this).val();
+                if (url) {
+                    $('#imagePreview').show();
+                    $('#previewImg').attr('src', url);
+
+                    // File inputu sıfırla
+                    $('#imageFile').val('');
+                    $('#imageFile').next('.custom-file-label').text('Choose new image...');
+                } else {
+                    $('#imagePreview').hide();
+                }
+            });
+
+            // Icon preview
+            $('#iconInput').on('input', function () {
+                var iconClass = $(this).val();
+                if (iconClass) {
+                    $('#iconPreview').html('<i class="' + iconClass + '"></i>');
+                } else {
+                    $('#iconPreview').html('<i class="fas fa-tools"></i>');
+                }
+            });
+        });
+    </script>
+}

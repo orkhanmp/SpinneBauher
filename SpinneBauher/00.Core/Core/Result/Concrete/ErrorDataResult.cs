@@ -14,7 +14,7 @@ namespace Core.Result.Concrete
         public ErrorDataResult(T data, string message) : base(data, false, message)
         {
         }
-        
+
         public ErrorDataResult(string message) : base(default(T), false, message)
         {
         }

@@ -7,9 +7,9 @@ using System.Threading.Tasks;
 
 namespace Entities.TableModels.Content
 {
-    public class ProjectCategory: BaseEntity
+    public class ProjectCategory : BaseEntity
     {
-        public string Name { get; set; } 
+        public string Name { get; set; }
         public string Description { get; set; }
         public int DisplayOrder { get; set; }
         public bool IsActive { get; set; }

@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Core.Result.Concrete
 {
-    public class ErrorResult: Result
+    public class ErrorResult : Result
     {
         public ErrorResult() : base(false)
         {

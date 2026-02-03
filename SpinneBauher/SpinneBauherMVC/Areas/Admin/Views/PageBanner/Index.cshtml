@@ -1,0 +1,131 @@
+﻿@model IEnumerable<Entities.DTOs.ContentDTO.PageBannerDTOs.PageBannerDto>
+
+@{
+    ViewData["Title"] = "Page Banners";
+}
+
+<div class="row">
+    <div class="col-12">
+        <div class="card shadow mb-4">
+            <div class="card-header py-3 d-flex justify-content-between align-items-center">
+                <h6 class="m-0 font-weight-bold text-primary">Page Banners</h6>
+                <a asp-action="Create" class="btn btn-primary btn-sm">
+                    <i class="fas fa-plus"></i> Add New Banner
+                </a>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-bordered dataTable" width="100%" cellspacing="0">
+                        <thead>
+                            <tr>
+                                <th width="15%">Page</th>
+                                <th width="20%">Title</th>
+                                <th width="20%">Breadcrumb</th>
+                                <th width="25%">Background</th>
+                                <th width="10%" class="text-center">Status</th>
+                                <th width="10%" class="text-center">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model != null && Model.Any())
+                            {
+                                @foreach (var item in Model.OrderBy(x => x.PageName))
+                                {
+                                    <tr>
+                                        <td>
+                                            <span class="badge badge-primary">
+                                                <i class="fas fa-file-alt"></i> @item.PageName
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <strong>@item.Title</strong>
+                                        </td>
+                                        <td>
+                                            <small class="text-muted">@item.Breadcrumb</small>
+                                        </td>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                @if (!string.IsNullOrEmpty(item.BackgroundImageUrl))
+                                                {
+                                                    <img src="@item.BackgroundImageUrl" alt="Banner" style="width: 80px; height: 40px; object-fit: cover; border-radius: 4px;" class="mr-2" />
+                                                    <small class="text-muted">Image</small>
+                                                }
+                                                else if (!string.IsNullOrEmpty(item.BackgroundColor))
+                                                {
+                                                    <div style="width: 40px; height: 40px; background-color: @item.BackgroundColor; border-radius: 4px; border: 1px solid #ddd;" class="mr-2"></div>
+                                                    <small class="text-muted">@item.BackgroundColor</small>
+                                                }
+                                                else
+                                                {
+                                                    <span class="text-muted">No background</span>
+                                                }
+                                            </div>
+                                        </td>
+                                        <td class="text-center">
+                                            @if (item.IsActive)
+                                            {
+                                                <span class="badge badge-success">Active</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge badge-secondary">Inactive</span>
+                                            }
+                                        </td>
+                                        <td class="text-center">
+                                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-primary" title="Edit">
+                                                <i class="fas fa-edit"></i>
+                                            </a>
+                                            <button type="button" class="btn btn-sm btn-danger" onclick="confirmDelete(@item.Id, '@item.PageName')" title="Delete">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="6" class="text-center">No banners found.</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal fade" id="deleteModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Confirm Delete</h5>
+                <button class="close" type="button" data-dismiss="modal">
+                    <span aria-hidden="true">×</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                Are you sure you want to delete the banner for <strong id="pageName"></strong> page?
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" type="button" data-dismiss="modal">Cancel</button>
+                <form id="deleteForm" method="post" style="display:inline;">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-danger">Delete</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function confirmDelete(id, pageName) {
+            $('#pageName').text(pageName);
+            $('#deleteForm').attr('action', '@Url.Action("Delete")/' + id);
+            $('#deleteModal').modal('show');
+        }
+    </script>
+}

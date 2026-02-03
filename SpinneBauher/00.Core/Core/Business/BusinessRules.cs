@@ -8,8 +8,8 @@ using System.Threading.Tasks;
 
 namespace Core.Business
 {
-       public class BusinessRules
-        {
+    public class BusinessRules
+    {
         public static IResult Check(params IResult[] results)
         {
             foreach (var result in results)

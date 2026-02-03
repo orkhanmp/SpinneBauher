@@ -1,0 +1,131 @@
+﻿@model IEnumerable<Entities.DTOs.ContentDTO.ContactSubmissionDTOs.ContactSubmissionDto>
+
+@{
+    ViewData["Title"] = "Unread Messages";
+}
+
+<div class="row mb-3">
+    <div class="col-12">
+        <div class="btn-group" role="group">
+            <a asp-action="Index" class="btn btn-outline-primary">
+                <i class="fas fa-inbox"></i> All Messages
+            </a>
+            <a asp-action="Unread" class="btn btn-primary">
+                <i class="fas fa-envelope"></i> Unread
+                @if (Model != null && Model.Any())
+                {
+                    <span class="badge badge-light ml-1">@Model.Count()</span>
+                }
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card shadow mb-4">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">
+                    <i class="fas fa-envelope"></i> Unread Contact Messages
+                </h6>
+            </div>
+            <div class="card-body">
+                @if (Model != null && Model.Any())
+                {
+                    <div class="table-responsive">
+                        <table class="table table-bordered dataTable" width="100%" cellspacing="0">
+                            <thead>
+                                <tr>
+                                    <th width="15%">Name</th>
+                                    <th width="15%">Email</th>
+                                    <th width="20%">Subject</th>
+                                    <th width="35%">Message</th>
+                                    <th width="10%">Date</th>
+                                    <th width="5%" class="text-center">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model.OrderByDescending(x => x.SubmittedDate))
+                                {
+                                    <tr class="font-weight-bold">
+                                        <td>
+                                            <i class="fas fa-circle text-primary mr-2" style="font-size: 8px;"></i>
+                                            <strong>@item.FullName</strong>
+                                        </td>
+                                        <td>
+                                            <a href="mailto:@item.Email" class="text-primary">
+                                                <i class="fas fa-envelope"></i> @item.Email
+                                            </a>
+                                        </td>
+                                        <td>@item.Subject</td>
+                                        <td>
+                                            <small class="text-muted">
+                                                @(item.Message.Length > 80 ? item.Message.Substring(0, 80) + "..." : item.Message)
+                                            </small>
+                                        </td>
+                                        <td>
+                                            <small>@item.SubmittedDate.ToString("dd/MM/yyyy HH:mm")</small>
+                                        </td>
+                                        <td class="text-center">
+                                            <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info" title="View Details">
+                                                <i class="fas fa-eye"></i>
+                                            </a>
+                                            <button type="button" class="btn btn-sm btn-danger" onclick="confirmDelete(@item.Id, '@item.FullName')" title="Delete">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <div class="text-center py-5">
+                        <i class="fas fa-check-circle fa-3x text-success mb-3"></i>
+                        <h5 class="text-muted">All Caught Up!</h5>
+                        <p class="text-muted">You have no unread messages.</p>
+                        <a asp-action="Index" class="btn btn-primary">
+                            <i class="fas fa-inbox"></i> View All Messages
+                        </a>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal fade" id="deleteModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Confirm Delete</h5>
+                <button class="close" type="button" data-dismiss="modal">
+                    <span aria-hidden="true">×</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                Are you sure you want to delete the message from <strong id="senderName"></strong>?
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" type="button" data-dismiss="modal">Cancel</button>
+                <form id="deleteForm" method="post" style="display:inline;">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-danger">Delete</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function confirmDelete(id, name) {
+            $('#senderName').text(name);
+            $('#deleteForm').attr('action', '@Url.Action("Delete")/' + id);
+            $('#deleteModal').modal('show');
+        }
+    </script>
+}

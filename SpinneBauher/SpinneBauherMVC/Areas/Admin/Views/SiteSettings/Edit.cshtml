@@ -1,0 +1,247 @@
+﻿@model Entities.DTOs.ContentDTO.SiteSettingsDTOs.UpdateSiteSettingsDto
+
+@{
+    ViewData["Title"] = "Edit Site Settings";
+}
+
+<div class="row">
+    <div class="col-12">
+        <form asp-action="Edit" method="post">
+            <input asp-for="Id" type="hidden" />
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <!-- Company Information -->
+            <div class="card shadow mb-4">
+                <div class="card-header py-3 bg-primary text-white">
+                    <h6 class="m-0"><i class="fas fa-building"></i> Company Information</h6>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label asp-for="CompanyName" class="font-weight-bold">Company Name *</label>
+                                <input asp-for="CompanyName" class="form-control" placeholder="Your Company Name" />
+                                <span asp-validation-for="CompanyName" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label asp-for="OpeningHours" class="font-weight-bold">Opening Hours</label>
+                                <input asp-for="OpeningHours" class="form-control" placeholder="Mon - Fri: 9:00 AM - 6:00 PM" />
+                                <span asp-validation-for="OpeningHours" class="text-danger"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label asp-for="LogoUrl" class="font-weight-bold">Logo URL</label>
+                                <input asp-for="LogoUrl" class="form-control" placeholder="https://example.com/logo.png" id="logoUrl" />
+                                <span asp-validation-for="LogoUrl" class="text-danger"></span>
+                                @if (!string.IsNullOrEmpty(Model.LogoUrl))
+                                {
+                                    <div class="mt-2">
+                                        <img src="@Model.LogoUrl" alt="Logo" class="img-thumbnail" style="max-height: 60px;" />
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label asp-for="FaviconUrl" class="font-weight-bold">Favicon URL</label>
+                                <input asp-for="FaviconUrl" class="form-control" placeholder="https://example.com/favicon.ico" />
+                                <span asp-validation-for="FaviconUrl" class="text-danger"></span>
+                                @if (!string.IsNullOrEmpty(Model.FaviconUrl))
+                                {
+                                    <div class="mt-2">
+                                        <img src="@Model.FaviconUrl" alt="Favicon" style="max-height: 32px;" />
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Information -->
+            <div class="card shadow mb-4">
+                <div class="card-header py-3 bg-success text-white">
+                    <h6 class="m-0"><i class="fas fa-phone"></i> Contact Information</h6>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label asp-for="Phone" class="font-weight-bold">Phone</label>
+                                <input asp-for="Phone" class="form-control" placeholder="+1 234 567 8900" />
+                                <span asp-validation-for="Phone" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label asp-for="Email" class="font-weight-bold">Email</label>
+                                <input asp-for="Email" type="email" class="form-control" placeholder="info@company.com" />
+                                <span asp-validation-for="Email" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label asp-for="Address" class="font-weight-bold">Address</label>
+                                <input asp-for="Address" class="form-control" placeholder="123 Main St, City, Country" />
+                                <span asp-validation-for="Address" class="text-danger"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Social Media -->
+            <div class="card shadow mb-4">
+                <div class="card-header py-3 bg-info text-white">
+                    <h6 class="m-0"><i class="fas fa-share-alt"></i> Social Media Links</h6>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label asp-for="FacebookUrl" class="font-weight-bold">
+                                    <i class="fab fa-facebook text-primary"></i> Facebook URL
+                                </label>
+                                <input asp-for="FacebookUrl" class="form-control" placeholder="https://facebook.com/yourpage" />
+                                <span asp-validation-for="FacebookUrl" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label asp-for="TwitterUrl" class="font-weight-bold">
+                                    <i class="fab fa-twitter text-info"></i> Twitter URL
+                                </label>
+                                <input asp-for="TwitterUrl" class="form-control" placeholder="https://twitter.com/yourhandle" />
+                                <span asp-validation-for="TwitterUrl" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label asp-for="LinkedInUrl" class="font-weight-bold">
+                                    <i class="fab fa-linkedin text-primary"></i> LinkedIn URL
+                                </label>
+                                <input asp-for="LinkedInUrl" class="form-control" placeholder="https://linkedin.com/company/yourcompany" />
+                                <span asp-validation-for="LinkedInUrl" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label asp-for="InstagramUrl" class="font-weight-bold">
+                                    <i class="fab fa-instagram text-danger"></i> Instagram URL
+                                </label>
+                                <input asp-for="InstagramUrl" class="form-control" placeholder="https://instagram.com/yourprofile" />
+                                <span asp-validation-for="InstagramUrl" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label asp-for="YouTubeUrl" class="font-weight-bold">
+                                    <i class="fab fa-youtube text-danger"></i> YouTube URL
+                                </label>
+                                <input asp-for="YouTubeUrl" class="form-control" placeholder="https://youtube.com/c/yourchannel" />
+                                <span asp-validation-for="YouTubeUrl" class="text-danger"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Location Settings -->
+            <div class="card shadow mb-4">
+                <div class="card-header py-3 bg-warning text-white">
+                    <h6 class="m-0"><i class="fas fa-map"></i> Location Settings</h6>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label asp-for="Latitude" class="font-weight-bold">Latitude</label>
+                                <input asp-for="Latitude" class="form-control" placeholder="40.7128" />
+                                <span asp-validation-for="Latitude" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label asp-for="Longitude" class="font-weight-bold">Longitude</label>
+                                <input asp-for="Longitude" class="form-control" placeholder="-74.0060" />
+                                <span asp-validation-for="Longitude" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label class="font-weight-bold d-block">Quick Link</label>
+                                <a href="https://www.latlong.net/" target="_blank" class="btn btn-sm btn-outline-primary mt-2">
+                                    <i class="fas fa-map-marker-alt"></i> Find Coordinates
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="GoogleMapEmbedUrl" class="font-weight-bold">Google Map Embed URL</label>
+                        <textarea asp-for="GoogleMapEmbedUrl" class="form-control" rows="2" placeholder="Paste Google Maps embed code here"></textarea>
+                        <span asp-validation-for="GoogleMapEmbedUrl" class="text-danger"></span>
+                        <small class="form-text text-muted">
+                            Get embed code from <a href="https://www.google.com/maps" target="_blank">Google Maps</a>
+                        </small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SEO Settings -->
+            <div class="card shadow mb-4">
+                <div class="card-header py-3 bg-secondary text-white">
+                    <h6 class="m-0"><i class="fas fa-search"></i> SEO Settings</h6>
+                </div>
+                <div class="card-body">
+                    <div class="form-group">
+                        <label asp-for="MetaTitle" class="font-weight-bold">Meta Title</label>
+                        <input asp-for="MetaTitle" class="form-control" placeholder="Your Company - Best Services" maxlength="60" />
+                        <span asp-validation-for="MetaTitle" class="text-danger"></span>
+                        <small class="form-text text-muted">Recommended length: 50-60 characters</small>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="MetaDescription" class="font-weight-bold">Meta Description</label>
+                        <textarea asp-for="MetaDescription" class="form-control" rows="2" placeholder="Brief description of your business" maxlength="160"></textarea>
+                        <span asp-validation-for="MetaDescription" class="text-danger"></span>
+                        <small class="form-text text-muted">Recommended length: 150-160 characters</small>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="MetaKeywords" class="font-weight-bold">Meta Keywords</label>
+                        <input asp-for="MetaKeywords" class="form-control" placeholder="construction, building, renovation" />
+                        <span asp-validation-for="MetaKeywords" class="text-danger"></span>
+                        <small class="form-text text-muted">Comma-separated keywords</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="card shadow mb-4">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <button type="submit" class="btn btn-primary btn-block btn-lg">
+                                <i class="fas fa-save"></i> Save Settings
+                            </button>
+                        </div>
+                        <div class="col-md-6">
+                            <a asp-action="Index" class="btn btn-secondary btn-block btn-lg">
+                                <i class="fas fa-times"></i> Cancel
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

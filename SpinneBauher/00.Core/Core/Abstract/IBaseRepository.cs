@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace Core.Abstract
 {
-    public interface IBaseRepository<T> where T: BaseEntity, new ()
+    public interface IBaseRepository<T> where T : BaseEntity, new()
     {
         void Add(T entity);
         void Update(T entity);
